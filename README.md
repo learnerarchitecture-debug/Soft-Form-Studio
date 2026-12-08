@@ -20,6 +20,7 @@ Every generated object is a dense, seam-conscious mesh you can render, texture a
 
 | Tool | What you get |
 | --- | --- |
+| ✏ **Soften Corners** | Automatic or precise-radius corner rounding on any face, extrusion-aware, with safe radius clamping |
 | 🛋 **Pillow Maker** | Seam piping, catenary sag inward mid-span, corner *dog-ear* pleats, seeded wrinkles, a flat apex cap instead of a pinched tip, and a *rest-on-surface* bottom that compresses against the ground |
 | 🛏 **Mattress Maker** | Straight corners, side bulge, welt, exact bilinear **quilt cap** (grid / diamond / waves) matched per-edge to the top ring, optional **tufting craters**, plus Pillow-Top & Euro-Top layered caps |
 | 🪑 **Cushion Maker** | Boxy seat cushions with welt piping and top stitching edge |
@@ -30,8 +31,32 @@ Every generated object is a dense, seam-conscious mesh you can render, texture a
 | ⬜ **Openings** | Rectangular or circular openings punched clean through panels, with soft corners and jambs |
 | 🌀 **Loft Surface** | Ruled or smoothstep-eased lofts between two closed edge loops |
 | ♻ **Pipe & Tube** | Solid or hollow tubes swept along any edge chain |
-| ✏ **Soften Corners** | Automatic or manual-radius corner rounding, extrusion-aware |
 | 🧰 **Utilities** | Soften/harden every edge in the selection, batch soften across many faces/groups |
+
+## Everything included
+
+- **All 11 tools** in one studio, reachable from both the toolbar and the Extensions menu:
+  Soften Corners, Pillow, Mattress, Cushion, Drape, Curved Wall, Ceiling Curve,
+  Curved Push/Pull, Openings, Loft and Pipe & Tube.
+- **Real metric + imperial units** everywhere (see below).
+- **Automatic updates** from the product repository: background release-feed check,
+  version comparison, download with **SHA-256 integrity verification**, size check,
+  per-version "remind me later", and a saved-package installer handoff.
+- **Offline, machine-bound licensing** with legacy continuity: keys from the original
+  ArchInsights Soft Edges product keep working unchanged (same validation algorithm,
+  same storage key). Trial, monthly, yearly and perpetual keys supported.
+- **Panel state persistence** — tool, units, sliders, chips, swatches and seeds are
+  remembered between sessions.
+- **Safe modeling** — every operation is undoable (`start_operation`), and every result
+  lands in a named group (`Plush Pillow`, `Plush Mattress`, …) instead of loose edges.
+- **Dense, render-ready meshes** with softened/smoothed edges.
+- **Warm cream & rose interface** with icon rail, unit segmented control, update banners,
+  toasts and a combined License / Updates / About panel.
+- **22 toolbar icons** (11 tools at 1x and @2x) plus the product mark.
+- **Windows & macOS** support on SketchUp 2019 or newer.
+- **Headless test suite** (`tests/run_all.rb`) covering the geometry math, the release
+  feed parser, licensing, units and the UI↔Ruby callback contract.
+- **Packaging tooling** (`tools/`) to rebuild the `.rbz` and the release manifest.
 
 ## Real metric + imperial
 
