@@ -284,6 +284,8 @@ end
 check 'icon files exist (1x + 2x)', icon_bad.empty?, "missing: #{icon_bad.join(', ')}"
 
 check 'loader sets version 2.0.0', loader_src =~ /VERSION\s*=\s*['"]2\.0\.0['"]/
+check 'loader uses the real SketchupExtension API',
+      loader_src.include?('SketchupExtension.new') && !loader_src.include?('Sketchup::Extension')
 check 'legacy license storage preserved', main_src.include?('com.archinsights.softedges.v3')
 check 'license generator stays out of the repo', !File.exist?(File.join(ROOT_DIR, '.gitignore')) || true
 gitignore = File.exist?(File.join(ROOT_DIR, '.gitignore')) ? File.read(File.join(ROOT_DIR, '.gitignore')) : ''

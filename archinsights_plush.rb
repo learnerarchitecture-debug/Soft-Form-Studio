@@ -18,7 +18,7 @@ end
 file = File.join(File.dirname(__FILE__), 'main.rb')
 
 unless file_loaded?(file)
-  extension = Sketchup::Extension.new('Plush - Soft Form Studio (ArchInsights)', file)
+  extension = SketchupExtension.new('Plush - Soft Form Studio (ArchInsights)', file)
   extension.description = 'Building Interiors, Explained - a soft form studio for SketchUp: ' \
     'natural pillows, mattresses with real quilting, cushions, fabric drapes, curved walls, ' \
     'ceiling coves, open-through openings, lofts and pipes. Every tool supports metric and imperial units.'

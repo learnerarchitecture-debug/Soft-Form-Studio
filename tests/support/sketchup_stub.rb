@@ -592,15 +592,17 @@ module Sketchup
     def clear; end
     def draw(_view); end
   end
+end
 
-  class Extension
-    attr_reader :name, :file
-    attr_accessor :description, :version, :creator, :copyright
+# The real SketchUp API exposes the extension wrapper at the TOP level
+# (SketchupExtension), not inside the Sketchup module.
+class SketchupExtension
+  attr_reader :name, :file
+  attr_accessor :description, :version, :creator, :copyright
 
-    def initialize(name, file)
-      @name = name
-      @file = file
-    end
+  def initialize(name, file)
+    @name = name
+    @file = file
   end
 end
 

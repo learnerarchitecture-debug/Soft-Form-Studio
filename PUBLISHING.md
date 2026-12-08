@@ -56,7 +56,7 @@ to appear inside the dialog. Older users just start SketchUp and see
 
 ## 5. Extension Warehouse
 
-`archinsights_plush.rb` already registers a `Sketchup::Extension` with version,
+`archinsights_plush.rb` already registers a `SketchupExtension` with version,
 creator and copyright metadata required by review. On the review form, provide
 the `packages/Plush-<version>.rbz` from this repository as the uploaded file,
 the README.md as listing copy and the EULA.md as license terms.
