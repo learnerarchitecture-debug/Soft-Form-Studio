@@ -58,6 +58,7 @@ module Archinsights
         }
       )
       @dialog.set_size(400, 740)
+      @dialog.set_file(File.join(File.dirname(__FILE__), 'ui.html'))
 
       # ---- geometry operations -------------------------------------------
       @dialog.add_action_callback('apply_rounding') { |_ctx, params|

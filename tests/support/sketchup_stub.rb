@@ -635,6 +635,17 @@ module UI
     end
 
     def set_size(_w, _h); end
+
+    def set_file(path)
+      @file = path
+      self
+    end
+
+    def set_html(html, _options = {})
+      @html = html
+      self
+    end
+
     def show; @shown = true; end
     def visible?; @shown && !@closed; end
     def bring_to_front; end
