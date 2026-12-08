@@ -88,7 +88,9 @@ $manifest = [ordered]@{
 }
 $json = ($manifest | ConvertTo-Json) -replace "`r`n", "`n"
 $json = $json + "`n"
-Set-Content -Path (Join-Path $Root 'release.json') -Value $json -Encoding UTF8
+# UTF-8 without BOM - a BOM breaks strict JSON parsers (including the updater)
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText((Join-Path $Root 'release.json'), $json, $utf8NoBom)
 
 Write-Host ("  packaged  " + $rbzPath + "  (" + [math]::Round($size / 1kb, 1) + " KB)")
 Write-Host ("  manifest  " + (Join-Path $Root 'release.json'))

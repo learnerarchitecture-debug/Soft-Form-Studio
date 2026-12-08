@@ -151,6 +151,9 @@ suite 'updater'
 manifest = ML::Updater.parse_manifest('{"version":"9.9.9","download_url":"https://x/y.rbz","notes":"n","released_at":"2026-01-01","size":1,"sha256":"abc"}')
 check 'manifest parses version', manifest[:version] == '9.9.9'
 check 'manifest parses sha256', manifest[:sha256] == 'abc'
+bom = [0xEF, 0xBB, 0xBF].pack('C*')
+bom_manifest = ML::Updater.parse_manifest(bom + '{"version":"3.3.3","download_url":"https://x/y.rbz"}')
+check 'BOM-prefixed manifest accepted', bom_manifest[:version] == '3.3.3'
 check 'legacy release envelope accepted',
       begin
         m2 = ML::Updater.parse_manifest('{"release":{"version":"1.2.3","download_url":"u"}}')

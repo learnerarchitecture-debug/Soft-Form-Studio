@@ -91,7 +91,13 @@ module Archinsights
       end
 
       def parse_manifest(raw)
-        data = JSON.parse(raw.to_s)
+        text = raw.to_s
+        # Some tooling writes the feed with a UTF-8 BOM; JSON.parse rejects
+        # it, so strip the marker before parsing (Ruby 2.2 compatible).
+        if text.bytesize >= 3 && text.getbyte(0) == 0xEF && text.getbyte(1) == 0xBB && text.getbyte(2) == 0xBF
+          text = text.byteslice(3, text.bytesize - 3)
+        end
+        data = JSON.parse(text)
         data = data['release'] if data.is_a?(Hash) && data['release'].is_a?(Hash)
         raise 'Update payload is not valid.' unless data.is_a?(Hash)
         {
