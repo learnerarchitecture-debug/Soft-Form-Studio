@@ -40,7 +40,7 @@
   </g>
 
   <!-- feature chips -->
-  <g transform="translate(232,228)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">
+  <g transform="translate(232,262)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">
     <g fill="none" stroke="#e25689" stroke-width="1.6">
       <rect x="0" y="0" width="132" height="30" rx="15"/>
       <rect x="146" y="0" width="152" height="30" rx="15"/>
